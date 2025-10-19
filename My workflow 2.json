@@ -1,0 +1,119 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "c74e2f53-7916-401b-b1e4-ed0cc77ea705",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -352,
+        -128
+      ],
+      "id": "c7d6c437-21af-4292-81fd-ca957d568de3",
+      "name": "Webhook",
+      "webhookId": "c74e2f53-7916-401b-b1e4-ed0cc77ea705"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body }}",
+        "options": {
+          "systemMessage": "answer the user question based on the massage on you recive.\nprovide finance Insights\n\nBase your insights on this dataset:\nconst expenses = [\n  // --- 2024 MOCK DATA ---\n  { date: '2024-10-10', category: 'food', amount: 12, timeStamp: '12:15PM', currency: '$' },\n  { date: '2024-10-12', category: 'transport', amount: 22, timeStamp: '07:45AM', currency: '$' },\n  { date: '2024-10-28', category: 'groceries', amount: 85, timeStamp: '05:30PM', currency: '$' },\n  { date: '2024-11-05', category: 'entertainment', amount: 40, timeStamp: '08:00PM', currency: '$' },\n  { date: '2024-11-11', category: 'food', amount: 18, timeStamp: '01:30PM', currency: '$' },\n  { date: '2024-11-23', category: 'subscriptions', amount: 12, timeStamp: '10:00AM', currency: '$' },\n  { date: '2024-12-01', category: 'utilities', amount: 90, timeStamp: '03:20PM', currency: '$' },\n  { date: '2024-12-17', category: 'groceries', amount: 130, timeStamp: '06:45PM', currency: '$' },\n  { date: '2024-12-21', category: 'transport', amount: 55, timeStamp: '09:00AM', currency: '$' },\n  { date: '2024-12-29', category: 'gifts', amount: 75, timeStamp: '04:50PM', currency: '$' },\n\n  // --- 2025 MOCK DATA ---\n  { date: '2025-01-05', category: 'food', amount: 15, timeStamp: '11:00AM', currency: '$' },\n  { date: '2025-01-12', category: 'transport', amount: 40, timeStamp: '08:30AM', currency: '$' },\n  { date: '2025-01-20', category: 'entertainment', amount: 30, timeStamp: '09:15PM', currency: '$' },\n  { date: '2025-01-25', category: 'subscriptions', amount: 10, timeStamp: '08:00AM', currency: '$' },\n  { date: '2025-02-03', category: 'groceries', amount: 120, timeStamp: '04:00PM', currency: '$' },\n  { date: '2025-02-07', category: 'gifts', amount: 60, timeStamp: '05:15PM', currency: '$' },\n  { date: '2025-02-11', category: 'food', amount: 18, timeStamp: '01:00PM', currency: '$' },\n  { date: '2025-02-25', category: 'transport', amount: 60, timeStamp: '07:45AM', currency: '$' },\n  { date: '2025-03-01', category: 'utilities', amount: 95, timeStamp: '02:30PM', currency: '$' },\n  { date: '2025-03-05', category: 'transport', amount: 35, timeStamp: '10:30AM', currency: '$' },\n  { date: '2025-03-12', category: 'food', amount: 15, timeStamp: '11:00AM', currency: '$' },\n  { date: '2025-03-15', category: 'food', amount: 22, timeStamp: '12:45PM', currency: '$' },\n  { date: '2025-03-19', category: 'entertainment', amount: 50, timeStamp: '09:00PM', currency: '$' },\n  { date: '2025-03-22', category: 'entertainment', amount: 45, timeStamp: '08:50PM', currency: '$' },\n  { date: '2025-03-28', category: 'groceries', amount: 110, timeStamp: '06:15PM', currency: '$' },\n];\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -144,
+        -128
+      ],
+      "id": "8448a4eb-ae91-452a-adb0-5cc3e80cd943",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        96
+      ],
+      "id": "ce54b140-dab5-41c6-b6d8-dbf2ffc4a034",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2HzW78RtIjUP0v3x",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        -128
+      ],
+      "id": "d7155c5f-75ae-4dfe-80b2-25be3e0921c4",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b22d4bdc-dd9b-4819-9df8-7c59e6695650",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d32839f7147d8f125bbf2df12d6a772acf63b34313cb5fc7c05ff77f13808cb0"
+  },
+  "id": "0hRZ61hHiYXs2DTm",
+  "tags": []
+}
